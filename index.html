@@ -1,120 +1,352 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>GJ Invitation Maker</title>
+<title>Birthday Invitation Editor</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+* {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    padding: 15px;
+    background: #eee9e5;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.editor {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.editor h2 {
+    text-align: center;
+    color: #54291f;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 65px;
+}
+
+.preview-title {
+    text-align: center;
+    color: #54291f;
+}
+
+/* CARD BACKGROUND */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 432px;
+    aspect-ratio: 864 / 1536;
+    margin: auto;
+    background-image: url("1000634263.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* OLD TEXT COVER */
+
+.text-cover {
+    position: absolute;
+    top: 12%;
+    bottom: 7%;
+    left: 13%;
+    width: 74%;
+    background: rgba(255, 249, 232, 0.97);
+    z-index: 1;
+}
+
+/* EDITABLE TEXT */
+
+.card-text {
+    position: absolute;
+    left: 14%;
+    width: 72%;
+    z-index: 2;
+    color: #54291f;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+/* TEXT POSITIONS */
+
+.heading {
+    top: 13%;
+    font-size: clamp(17px, 5vw, 25px);
+    font-weight: 800;
+}
+
+.intro {
+    top: 18.2%;
+    font-size: clamp(11px, 3vw, 15px);
+}
+
+.child {
+    top: 45.5%;
+    font-size: clamp(23px, 7vw, 34px);
+    font-weight: 800;
+}
+
+.message {
+    top: 50.5%;
+    font-size: clamp(10px, 2.8vw, 14px);
+}
+
+.date {
+    top: 60%;
+    font-size: clamp(13px, 3.7vw, 18px);
+    font-weight: 800;
+}
+
+.day {
+    top: 63.2%;
+    font-size: clamp(13px, 3.7vw, 18px);
+    font-weight: 800;
+}
+
+.time {
+    top: 66.4%;
+    font-size: clamp(13px, 3.7vw, 18px);
+    font-weight: 800;
+}
+
+.place {
+    top: 70%;
+    font-size: clamp(13px, 3.7vw, 18px);
+    font-weight: 700;
+}
+
+.mobile {
+    top: 74.2%;
+    font-size: clamp(13px, 3.7vw, 18px);
+    font-weight: 700;
+}
+
+.invitation {
+    top: 79.5%;
+    font-size: clamp(28px, 8vw, 39px);
+    font-weight: 800;
+}
+
+.family {
+    top: 85.5%;
+    font-size: clamp(12px, 3.5vw, 17px);
+}
+
+/* BUTTON */
+
+button {
+    background: #713b79;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .editor, .preview-title {
+        display: none;
+    }
+
+    .card {
+        width: 100vw;
+        max-width: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header class="header">
-  <h1>💌 GJ Invitation</h1>
-  <p>Create • Edit • Download Your Invitation</p>
-</header>
+<div class="container">
 
-<main class="container">
+<!-- EDITING PANEL -->
 
-<!-- EDITOR -->
-<section class="editor">
+<div class="editor">
 
-<h2>✏️ તમારું આમંત્રણ એડિટ કરો</h2>
+<h2>જન્મદિવસ કાર્ડ એડિટર</h2>
 
-<label>પેજ પસંદ કરો</label>
-<select id="pageSelect"></select>
+<label>1. પ્રથમ જન્મદિવસનું આમંત્રણ</label>
+<input id="heading" value="પ્રથમ જન્મદિવસનું આમંત્રણ">
 
-<label>શીર્ષક</label>
-<input id="title" value="સીમંત સંસ્કાર આમંત્રણ">
+<label>2. ઉપરની બે લાઇન</label>
+<textarea id="intro">નાનકડા પગલાં સાથે જીવનમાં ખુશીઓ
+લાવનાર અમારા લાડકવાયા</textarea>
 
-<label>પરિવાર</label>
-<input id="family" value="બારૈયા પરિવાર">
+<label>3. બાળકનું નામ</label>
+<input id="childName" value="ચિ. ખુશ">
 
-<label>સ્વાગત સંદેશ</label>
-<input id="welcome" value="આપનું હાર્દિક સ્વાગત કરે છે.">
+<label>4. આમંત્રણનો સંદેશ</label>
+<textarea id="message">ના જન્મદિવસની ખુશીમાં રંગ ભરવા માટે
+આપને હાર્દિક આમંત્રણ છે.
+તમારા પ્રેમ, આશીર્વાદ અને ઉપસ્થિતિથી
+આ દિવસને યાદગાર બનાવશો.</textarea>
 
-<label>તારીખ અને સમય</label>
-<input id="date" value="૨૫ ડિસેમ્બર, બપોરે ૧૨ વાગ્યે">
+<label>5. તારીખ</label>
+<input id="date" value="તારીખ : ૧૧/૦૧/૨૦૨૬">
 
-<label>સ્થળ</label>
-<input id="place" value="સુરત">
+<label>6. વાર</label>
+<input id="day" value="વાર : સોમવાર">
 
-<hr>
+<label>7. સમય</label>
+<input id="time" value="સમય : સાંજે ૬:૦૦ કલાકે">
 
-<label>ફોન્ટ પસંદ કરો</label>
-<select id="font">
-  <option value="'Noto Sans Gujarati', sans-serif">Noto Sans Gujarati</option>
-  <option value="'Noto Serif Gujarati', serif">Noto Serif Gujarati</option>
-  <option value="Arial">Arial</option>
-  <option value="Georgia">Georgia</option>
-</select>
+<label>8. શુભ સ્થળ</label>
+<input id="place" value="શુભ સ્થળ : અમારું નિવાસસ્થાન, સુરત">
 
-<label>લખાણનો કલર</label>
-<input type="color" id="color" value="#6d174d">
+<label>9. મોબાઇલ નંબર</label>
+<input id="mobile" value="મોં. : ૮૭૦૪૫૪૮૩૯૯">
 
-<label>લખાણની સાઇઝ</label>
-<input type="range" id="size" min="12" max="45" value="22">
+<label>10. નિમંત્રક</label>
+<input id="invitation" value="નિમંત્રક">
 
-<label>લખાણ ઉપર / નીચે કરો</label>
-<input type="range" id="position" min="-150" max="150" value="0">
+<label>11. પરિવારનું નામ</label>
+<textarea id="family">ચંદુલાલ કનુભાઈ પટેલ
+તથા પટેલ પરિવાર</textarea>
 
-<hr>
-
-<label>Background ફોટો અપલોડ કરો</label>
-<input type="file" id="photo" accept="image/*">
-
-<label>Background વિડિયો અપલોડ કરો</label>
-<input type="file" id="video" accept="video/*">
-
-<div class="buttons">
-  <button id="prev">⬅ પાછળ</button>
-  <button id="next">આગળ ➜</button>
-</div>
-
-<button id="addPage">+ નવું પેજ ઉમેરો</button>
-
-</section>
-
-<!-- LIVE PREVIEW -->
-<section class="preview-panel">
-
-<h2>👁 Live Preview</h2>
-
-<div class="invitation">
-
-<img id="bg" src="images/background.png" alt="Invitation background">
-
-<video id="vid" muted loop playsinline></video>
-
-<div id="words">
-
-<div id="t"></div>
-<div id="f"></div>
-<div id="w"></div>
-<div id="d"></div>
-<div id="p"></div>
+<button onclick="window.print()">Download / PDF</button>
 
 </div>
+
+<h2 class="preview-title">Live Card Preview</h2>
+
+<!-- ORIGINAL CARD BACKGROUND -->
+
+<div class="card">
+
+    <div class="text-cover"></div>
+
+    <div class="card-text heading" id="showHeading"></div>
+
+    <div class="card-text intro" id="showIntro"></div>
+
+    <div class="card-text child" id="showName"></div>
+
+    <div class="card-text message" id="showMessage"></div>
+
+    <div class="card-text date" id="showDate"></div>
+
+    <div class="card-text day" id="showDay"></div>
+
+    <div class="card-text time" id="showTime"></div>
+
+    <div class="card-text place" id="showPlace"></div>
+
+    <div class="card-text mobile" id="showMobile"></div>
+
+    <div class="card-text invitation" id="showInvitation"></div>
+
+    <div class="card-text family" id="showFamily"></div>
+
 </div>
 
-<p class="preview-note">
-તમારું આમંત્રણ અહીં Live દેખાશે.
-</p>
+</div>
 
-</section>
+<script>
 
-</main>
+// EDITABLE TEXT FIELDS
 
-<footer>
-❤️ GJ Invitation - Your Dream Invitation
-</footer>
+const fields = {
 
-<script src="script.js"></script>
+    heading: "showHeading",
+
+    intro: "showIntro",
+
+    childName: "showName",
+
+    message: "showMessage",
+
+    date: "showDate",
+
+    day: "showDay",
+
+    time: "showTime",
+
+    place: "showPlace",
+
+    mobile: "showMobile",
+
+    invitation: "showInvitation",
+
+    family: "showFamily"
+
+};
+
+// LIVE PREVIEW
+
+function updatePreview() {
+
+    Object.keys(fields).forEach(function(id) {
+
+        const input = document.getElementById(id);
+
+        const output = document.getElementById(fields[id]);
+
+        output.textContent = input.value;
+
+    });
+
+}
+
+// AUTO UPDATE
+
+Object.keys(fields).forEach(function(id) {
+
+    document.getElementById(id)
+    .addEventListener("input", updatePreview);
+
+});
+
+// INITIAL PREVIEW
+
+updatePreview();
+
+</script>
 
 </body>
-</html>
+      </html>
