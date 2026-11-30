@@ -7,7 +7,13 @@
 <title>Birthday Invitation Editor</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+@font-face {
+    font-family: 'CustomGujaratiFont';
+    src: url('your-font.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
 
 * {
     box-sizing: border-box;
@@ -17,7 +23,7 @@ body {
     margin: 0;
     padding: 15px;
     background: #eee9e5;
-    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-family: 'CustomGujaratiFont', sans-serif;
 }
 
 .container {
@@ -141,7 +147,7 @@ textarea {
 .time {
     top: 66.4%;
     font-size: clamp(13px, 3.7vw, 18px);
-    font-weight: 80;
+    font-weight: 800;
 }
 
 .place {
@@ -348,4 +354,4 @@ updatePreview();
 </script>
 
 </body>
-      </html>
+</html>
