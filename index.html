@@ -1,638 +1,273 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gujarati Invitation Editor</title>
+<title>અમારી વીડિયો વેબસાઇટ</title>
+<meta name="description" content="અમારો વીડિયો જુઓ અને WhatsApp દ્વારા સંપર્ક કરો.">
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#f3efed;
- color:#292323;
  font-family:Arial,sans-serif;
+ background:#f5f3fa;
+ color:#292333;
+ line-height:1.7;
 }
-.wrap{max-width:1100px;margin:auto;padding:15px}
-h2{text-align:center;color:#633b35}
-.layout{
- display:grid;
- grid-template-columns:minmax(280px,390px) 1fr;
- gap:15px;
+header{
+ background:linear-gradient(120deg,#45238c,#8055d8);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
 }
-.panel,.preview{
+header h1{margin:0}
+nav{
  background:white;
+ padding:12px;
+ text-align:center;
+}
+nav a{
+ display:inline-block;
+ padding:7px;
+ color:#45238c;
+ text-decoration:none;
+ font-size:14px;
+}
+main{
+ max-width:900px;
+ margin:25px auto;
+ padding:0 15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ margin-bottom:20px;
+ border-radius:15px;
+ box-shadow:0 4px 15px #00000010;
+}
+h2{color:#45238c}
+video{
+ width:100%;
+ max-height:550px;
+ background:black;
  border-radius:12px;
- padding:15px;
- box-shadow:0 2px 12px #0001;
 }
-label{
- display:block;
+.whatsapp{
+ display:inline-block;
+ background:#20bd5a;
+ color:white;
+ text-decoration:none;
+ padding:12px 25px;
+ border-radius:30px;
  font-weight:bold;
- margin:10px 0 5px;
+ margin-top:15px;
 }
-input,textarea,select,button{font:inherit}
-input,textarea,select{
- width:100%;
- padding:9px;
- border:1px solid #ccc;
- border-radius:7px;
-}
-textarea{min-height:65px}
-input[type=color]{height:40px}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
-}
-button{
- border:0;
- border-radius:7px;
- padding:10px 12px;
- background:#743e78;
+footer{
+ background:#28164d;
  color:white;
- cursor:pointer;
- margin:5px 3px;
+ text-align:center;
+ padding:25px;
 }
-.canvas-wrap{
- width:100%;
- max-width:440px;
- margin:auto;
-}
-canvas{
- width:100%;
- display:block;
- touch-action:none;
-}
-.layer{
- padding:8px;
- margin:6px 0;
- background:#eee;
- border-radius:7px;
-}
-.layer.active{
- background:#743e78;
- color:white;
-}
-@media(max-width:760px){
- .layout{grid-template-columns:1fr}
- .preview{order:-1}
-}
+footer a{color:white;margin:5px}
 </style>
 </head>
 
 <body>
-<div class="wrap">
 
-<h2>જન્મદિવસ કાર્ડ ટેક્સ્ટ એડિટર</h2>
+<header>
+<h1>અમારી વીડિયો વેબસાઇટ</h1>
+<p>અમારો વીડિયો જુઓ અને WhatsApp દ્વારા સંપર્ક કરો.</p>
+</header>
 
-<div class="layout">
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact Us</a>
+<a href="#privacy">Privacy Policy</a>
+<a href="#terms">Terms</a>
+<a href="#shipping">Shipping</a>
+<a href="#refund">Refund</a>
+</nav>
 
-<section class="panel">
+<main>
 
-<label>Background Photo Upload</label>
-<input type="file" id="bgUpload" accept="image/*">
+<!-- HOME PAGE -->
+<section class="card" id="home">
+<h2>અમારો વીડિયો</h2>
 
-<p>Default Photo: 1000634263.jpg</p>
+<video controls playsinline preload="metadata">
+<source src="video.mp4" type="video/mp4">
+તમારું બ્રાઉઝર વીડિયો સપોર્ટ કરતું નથી.
+</video>
 
-<label>Gujarati TTF / OTF Font Upload</label>
-<input type="file" id="fontUpload" accept=".ttf,.otf" multiple>
+<p>અમારો વીડિયો જોવા બદલ આભાર.</p>
 
-<hr>
-
-<label>Text Layers</label>
-<div id="layerList"></div>
-
-<button id="addText">+ Add Text</button>
-<button id="deleteText">Delete Text</button>
-
-<hr>
-
-<label>Text</label>
-<textarea id="textValue"></textarea>
-
-<label>Font Family</label>
-<select id="fontFamily">
-<option value="Arial">Arial</option>
-<option value="sans-serif">Sans Serif</option>
-<option value="serif">Serif</option>
-</select>
-
-<div class="grid">
-<div>
-<label>Font Size</label>
-<input id="fontSize" type="number" value="42">
-</div>
-<div>
-<label>Font Color</label>
-<input id="fontColor" type="color" value="#633b35">
-</div>
-</div>
-
-<div class="grid">
-<div>
-<label>X Position</label>
-<input id="posX" type="number" value="540">
-</div>
-<div>
-<label>Y Position</label>
-<input id="posY" type="number" value="500">
-</div>
-</div>
-
-<label>Angle / Rotation</label>
-<input id="angle" type="number" value="0">
-
-<div class="grid">
-<div>
-<label>Alignment</label>
-<select id="align">
-<option value="center">Center</option>
-<option value="left">Left</option>
-<option value="right">Right</option>
-</select>
-</div>
-<div>
-<label>Line Height</label>
-<input id="lineHeight" type="number" value="1.35" step="0.1">
-</div>
-</div>
-
-<p>Preview માં ટેક્સ્ટને આંગળીથી ખેંચીને પણ ખસેડી શકશો.</p>
-
-<button id="downloadPng">Download PNG</button>
-<button id="downloadPdf">Download PDF</button>
-
+<a class="whatsapp"
+href="https://wa.me/919904564376"
+target="_blank">
+WhatsApp પર સંપર્ક કરો
+</a>
 </section>
 
-<section class="preview">
+<!-- ABOUT US -->
+<section class="card" id="about">
+<h2>About Us – અમારા વિશે</h2>
 
-<h2>Live Card Preview</h2>
+<p>
+અમારી વેબસાઇટ પર આપનું સ્વાગત છે.
+અહીં અમે અમારા દ્વારા તૈયાર કરવામાં આવેલ
+વીડિયો રજૂ કરીએ છીએ.
+અમારો હેતુ મુલાકાતીઓને સરળતાથી
+અમારી માહિતી અને વીડિયો ઉપલબ્ધ કરાવવાનો છે.
+</p>
 
-<div class="canvas-wrap">
-<canvas id="card" width="1080" height="1920"></canvas>
-</div>
-
+<p><b>Business Name:</b> Gj invitation </p>
+<p><b>Website:</b> Gj invitation </p>
 </section>
-</div>
-</div>
-
-<script>
-
-(() => {
-
-const W=1080,H=1920;
-const canvas=document.getElementById("card");
-const ctx=canvas.getContext("2d");
-
-const $=id=>document.getElementById(id);
-
-let background=new Image();
-let backgroundReady=false;
-
-let layers=[
-{
-id:1,name:"મુખ્ય શીર્ષક",
-text:"પ્રથમ જન્મદિવસનું આમંત્રણ",
-x:540,y:500,size:48,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.35
-},
-{
-id:2,name:"ઉપરી લખાણ",
-text:"નાનકડા પગલાં સાથે જીવનમાં ખુશીઓ\nલાવનાર અમારા લાડકવાયા",
-x:540,y:610,size:30,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.4
-},
-{
-id:3,name:"બાળકનું નામ",
-text:"ચિ. ખુશી",
-x:540,y:900,size:68,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.3
-},
-{
-id:4,name:"આમંત્રણ સંદેશ",
-text:"ના જન્મદિવસની ખુશીમાં રંગ ભરવા માટે આપને હાર્દિક\nઆમંત્રણ છે. તમારા પ્રેમ, આશીર્વાદ અને ઉપસ્થિતિથી\nઆ દિવસને યાદગાર બનાવશો.",
-x:540,y:1030,size:27,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.4
-},
-{
-id:5,name:"તારીખ અને સ્થળ",
-text:"તારીખ : 11/01/2026\nવાર : સોમવાર\nસમય : સાંજે 6:00 કલાકે\nશુભ સ્થળ : અમારા નિવાસસ્થાન, સુરત",
-x:540,y:1290,size:30,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.55
-},
-{
-id:6,name:"નિમંત્રક",
-text:"નિમંત્રક\nપટેલ પરિવાર",
-x:540,y:1570,size:42,
-color:"#633b35",font:"Arial",
-angle:0,align:"center",lineHeight:1.4
-}
-];
-
-let selectedId=1;
-let nextId=7;
-let drag=null;
-
-function selected(){
-return layers.find(l=>l.id===selectedId);
-}
-
-function draw(){
-
-ctx.clearRect(0,0,W,H);
-
-if(backgroundReady){
-ctx.drawImage(background,0,0,W,H);
-}else{
-ctx.fillStyle="#fff8e8";
-ctx.fillRect(0,0,W,H);
-}
-
-layers.forEach(layer=>{
-
-ctx.save();
-
-ctx.translate(layer.x,layer.y);
-
-ctx.rotate(
-(Number(layer.angle)||0)*Math.PI/180
-);
-
-ctx.font=`${layer.size}px "${layer.font}"`;
-ctx.fillStyle=layer.color;
-ctx.textAlign=layer.align;
-ctx.textBaseline="middle";
-
-let lines=String(layer.text).split("\n");
-let lineH=layer.size*layer.lineHeight;
-let startY=-((lines.length-1)*lineH)/2;
-
-lines.forEach((line,i)=>{
-ctx.fillText(line,0,startY+i*lineH);
-});
 
-if(layer.id===selectedId){
-
-let widths=lines.map(t=>ctx.measureText(t).width);
-let maxW=Math.max(40,...widths);
-
-let left=layer.align==="center"
-?-maxW/2
-:layer.align==="right"
-?-maxW:0;
-
-ctx.strokeStyle="#1988ff";
-ctx.lineWidth=2;
-ctx.setLineDash([8,6]);
-
-ctx.strokeRect(
-left-10,
-startY-lineH/2-8,
-maxW+20,
-lines.length*lineH+16
-);
-
-}
-
-ctx.restore();
-
-});
-
-}
-
-function renderLayers(){
-
-const list=$("layerList");
-list.innerHTML="";
-
-layers.forEach(layer=>{
-
-let btn=document.createElement("button");
-
-btn.className="layer"+(
-layer.id===selectedId?" active":""
-);
-
-btn.textContent=layer.name+" : "+layer.text.split("\n")[0];
-
-btn.onclick=()=>{
-selectedId=layer.id;
-syncControls();
-renderLayers();
-draw();
-};
-
-list.appendChild(btn);
-
-});
-
-}
-
-function syncControls(){
-
-let l=selected();
-if(!l)return;
-
-$("textValue").value=l.text;
-$("fontSize").value=l.size;
-$("fontColor").value=l.color;
-$("posX").value=Math.round(l.x);
-$("posY").value=Math.round(l.y);
-$("angle").value=l.angle;
-$("align").value=l.align;
-$("lineHeight").value=l.lineHeight;
-
-if(![...$("fontFamily").options].some(o=>o.value===l.font)){
-let opt=document.createElement("option");
-opt.value=l.font;
-opt.textContent=l.font;
-$("fontFamily").appendChild(opt);
-}
-
-$("fontFamily").value=l.font;
-
-}
-
-function update(){
-
-let l=selected();
-if(!l)return;
-
-l.text=$("textValue").value;
-l.size=Number($("fontSize").value)||42;
-l.color=$("fontColor").value;
-l.x=Number($("posX").value)||0;
-l.y=Number($("posY").value)||0;
-l.angle=Number($("angle").value)||0;
-l.align=$("align").value;
-l.lineHeight=Number($("lineHeight").value)||1.35;
-
-draw();
-renderLayers();
-
-}
-
-[
-"textValue","fontSize","fontColor",
-"posX","posY","angle","align","lineHeight"
-].forEach(id=>{
-$(id).addEventListener("input",update);
-});
-
-$("fontFamily").onchange=()=>{
-if(selected()){
-selected().font=$("fontFamily").value;
-draw();
-}
-};
-
-$("addText").onclick=()=>{
-
-let l={
-id:nextId++,
-name:"નવું ટેક્સ્ટ",
-text:"અહીં તમારું લખાણ લખો",
-x:540,y:960,size:42,
-color:"#633b35",
-font:"Arial",
-angle:0,align:"center",
-lineHeight:1.35
-};
-
-layers.push(l);
-selectedId=l.id;
-
-renderLayers();
-syncControls();
-draw();
-
-};
-
-$("deleteText").onclick=()=>{
-
-if(layers.length<=1)return;
-
-layers=layers.filter(l=>l.id!==selectedId);
-selectedId=layers[0].id;
-
-renderLayers();
-syncControls();
-draw();
-
-};
-
-// Background Upload
-
-$("bgUpload").onchange=e=>{
-
-let file=e.target.files[0];
-if(!file)return;
-
-let url=URL.createObjectURL(file);
-let img=new Image();
-
-img.onload=()=>{
-background=img;
-backgroundReady=true;
-draw();
-URL.revokeObjectURL(url);
-};
-
-img.src=url;
-
-};
-
-// TTF / OTF Font Upload
-
-$("fontUpload").onchange=async e=>{
-
-for(let file of e.target.files){
-
-try{
-
-let family="CustomFont_"+file.name.replace(/[^a-zA-Z0-9]/g,"_");
-
-let face=new FontFace(
-family,
-`url(${URL.createObjectURL(file)})`
-);
-
-await face.load();
-
-document.fonts.add(face);
-
-let option=document.createElement("option");
-option.value=family;
-option.textContent=file.name;
-
-$("fontFamily").appendChild(option);
-
-}catch(error){
-
-alert("Font Load Error: "+file.name);
-
-}
-
-}
-
-};
-
-// Drag and Move Text
-
-function pointerPos(e){
-
-let r=canvas.getBoundingClientRect();
-
-return{
-x:(e.clientX-r.left)*W/r.width,
-y:(e.clientY-r.top)*H/r.height
-};
-
-}
-
-function hitLayer(p,l){
-
-let dx=p.x-l.x;
-let dy=p.y-l.y;
-
-let a=-l.angle*Math.PI/180;
-
-let x=dx*Math.cos(a)-dy*Math.sin(a);
-let y=dx*Math.sin(a)+dy*Math.cos(a);
-
-return Math.abs(x)<450 &&
-Math.abs(y)<Math.max(70,l.size*2.5);
-
-}
-
-canvas.addEventListener("pointerdown",e=>{
-
-let p=pointerPos(e);
-
-for(let i=layers.length-1;i>=0;i--){
-
-if(hitLayer(p,layers[i])){
-
-selectedId=layers[i].id;
-
-drag={
-dx:p.x-layers[i].x,
-dy:p.y-layers[i].y
-};
-
-canvas.setPointerCapture(e.pointerId);
-
-renderLayers();
-syncControls();
-draw();
-
-break;
-
-}
-
-}
-
-});
-
-canvas.addEventListener("pointermove",e=>{
-
-if(!drag)return;
-
-let p=pointerPos(e);
-let l=selected();
-
-if(!l)return;
-
-l.x=Math.round(p.x-drag.dx);
-l.y=Math.round(p.y-drag.dy);
-
-$("posX").value=l.x;
-$("posY").value=l.y;
-
-draw();
-
-});
-
-canvas.addEventListener("pointerup",()=>{
-drag=null;
-});
-
-canvas.addEventListener("pointercancel",()=>{
-drag=null;
-});
-
-// PNG Download
-
-$("downloadPng").onclick=()=>{
-
-draw();
-
-let a=document.createElement("a");
-
-a.download="invitation-card.png";
-a.href=canvas.toDataURL("image/png");
-
-a.click();
-
-};
-
-// PDF Download
-
-$("downloadPdf").onclick=()=>{
-
-draw();
-
-if(!window.jspdf){
-alert("PDF માટે Internet ચાલુ રાખો.");
-return;
-}
-
-const {jsPDF}=window.jspdf;
-
-const pdf=new jsPDF({
-orientation:"portrait",
-unit:"px",
-format:[W,H]
-});
-
-pdf.addImage(
-canvas.toDataURL("image/jpeg",0.95),
-"JPEG",0,0,W,H
-);
-
-pdf.save("invitation-card.pdf");
-
-};
-
-// Default Background
-
-background.onload=()=>{
-backgroundReady=true;
-draw();
-};
-
-background.onerror=()=>{
-backgroundReady=false;
-draw();
-};
-
-background.src="1000634263.jpg";
-
-renderLayers();
-syncControls();
-draw();
-
-})();
-
-</script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- CONTACT -->
+<section class="card" id="contact">
+<h2>Contact Us – સંપર્ક કરો</h2>
+
+<p>વધુ માહિતી માટે અમારો સંપર્ક કરો.</p>
+
+<p><b>WhatsApp:</b> +91 9904564376</p>
+<p><b>Email:</b> Gj invitation </p>
+<p><b>Address:</b> Gj invitation</p>
+
+<a class="whatsapp"
+href="https://wa.me/919904564376"
+target="_blank">
+Chat on WhatsApp
+</a>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section class="card" id="privacy">
+<h2>Privacy Policy – પ્રાઇવસી પોલિસી</h2>
+
+<p>
+અમે મુલાકાતીઓની ગોપનીયતાનું સન્માન કરીએ છીએ.
+આ વેબસાઇટ પર વીડિયો જોવા માટે વ્યક્તિગત
+માહિતી આપવાની જરૂર નથી.
+</p>
+
+<p>
+તમે WhatsApp દ્વારા અમારો સંપર્ક કરો ત્યારે
+તમે મોકલેલી માહિતી અમને પ્રાપ્ત થઈ શકે છે.
+આ માહિતીનો ઉપયોગ તમારા પ્રશ્નોના જવાબ
+આપવા માટે કરવામાં આવશે.
+</p>
+
+<p>
+અમે તમારી વ્યક્તિગત માહિતી વેચતા નથી.
+કાયદાકીય જરૂરિયાત સિવાય તમારી માહિતી
+અન્ય વ્યક્તિ સાથે શેર કરવામાં આવશે નહીં.
+</p>
+
+<p>
+WhatsAppની પોતાની પ્રાઇવસી પોલિસી
+પણ લાગુ પડે છે.
+</p>
+</section>
+
+<!-- TERMS -->
+<section class="card" id="terms">
+<h2>Terms & Conditions – નિયમો અને શરતો</h2>
+
+<p>
+આ વેબસાઇટનો ઉપયોગ કરીને તમે અહીં દર્શાવેલ
+નિયમો અને શરતો સ્વીકારો છો.
+</p>
+
+<p>
+આ વેબસાઇટ પર આપવામાં આવેલ વીડિયો અને
+કન્ટેન્ટની માલિકી સંબંધિત અધિકારો
+તેના કાયદેસર માલિક પાસે રહેશે.
+</p>
+
+<p>
+માલિકની મંજૂરી વગર વીડિયોનું પુનઃપ્રકાશન,
+નકલ અથવા વ્યાપારી ઉપયોગ કરી શકાશે નહીં.
+</p>
+
+<p>
+વેબસાઇટની માહિતીમાં સમયાંતરે ફેરફાર
+કરવામાં આવી શકે છે.
+</p>
+
+<p>
+આ નિયમો ભારતના લાગુ કાયદા અનુસાર રહેશે.
+</p>
+</section>
+
+<!-- SHIPPING -->
+<section class="card" id="shipping">
+<h2>Shipping & Delivery Policy</h2>
+
+<p>
+હાલ આ વેબસાઇટ પર કોઈ ભૌતિક પ્રોડક્ટનું
+વેચાણ અથવા શિપિંગ ઉપલબ્ધ નથી.
+આથી હાલમાં શિપિંગ ચાર્જ કે ડિલિવરી
+સુવિધા લાગુ પડતી નથી.
+</p>
+
+<p>
+ભવિષ્યમાં કોઈ પ્રોડક્ટ અથવા ડિજિટલ
+સેવા શરૂ કરવામાં આવશે તો તેની
+ડિલિવરીની વિગતો અહીં આપવામાં આવશે.
+</p>
+</section>
+
+<!-- REFUND -->
+<section class="card" id="refund">
+<h2>Refund & Cancellation Policy</h2>
+
+<p>
+હાલ આ વેબસાઇટ પર કોઈ ઑનલાઇન પેમેન્ટ
+અથવા ખરીદીની સુવિધા ઉપલબ્ધ નથી.
+</p>
+
+<p>
+તેથી હાલમાં રિફંડ અને કેન્સલેશન
+વ્યવહાર લાગુ પડતો નથી.
+ભવિષ્યમાં પેઇડ સેવા શરૂ કરવામાં આવશે
+તો તેની શરતો અહીં સ્પષ્ટ કરવામાં આવશે.
+</p>
+</section>
+
+<!-- GOOGLE MERCHANT -->
+<section class="card" id="merchant">
+<h2>Business Information</h2>
+
+<p><b>Business Name:</b> GJ Invitation </p>
+<p><b>Business Address:</b> Gj invitation </p>
+<p><b>Contact Number:</b> +91 9904564376</p>
+<p><b>Email:</b> [સક્રિય ઇમેઇલ]</p>
+<p><b>Country:</b> India</p>
+<p><b>Currency:</b> INR</p>
+
+<p>
+વેબસાઇટ પર કોઈ પ્રોડક્ટ વેચવામાં આવે તો
+તેની સાચી કિંમત, ઉપલબ્ધતા, પ્રોડક્ટની
+માહિતી અને ખરીદીની પ્રક્રિયા સ્પષ્ટ
+રીતે દર્શાવવી જરૂરી છે.
+</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Gj invitation </p>
+
+<a href="#privacy">Privacy Policy</a> |
+<a href="#terms">Terms</a> |
+<a href="#contact">Contact Us</a>
+
+<p>WhatsApp: +91 9904564376</p>
+</footer>
 
 </body>
 </html>
